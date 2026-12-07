@@ -14,3 +14,35 @@ public:
         return false;
     }
 };
+
+// 解法2: ソート
+// 時間 O(nlogn) / 空間 O(logn) (追加の配列やsetなどのデータ構造を使わないという点ではO(1)になる)
+class Solution {
+public:
+    bool hasDuplicate(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
+        for (int i = 1; i < nums.size(); i++) {
+            if (nums[i] == nums[i - 1]) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
+
+// 解法3: Hash set
+// 時間 O(n) / 空間 O(n)
+// unordered_setの中身はハッシュテーブルで平均O(1)で調べることが可能(重複確認や存在確認に強い)
+class Solution {
+public:
+    bool hasDuplicate(vector<int>& nums) {
+        unordered_set<int> seen;
+        for(int num : nums) {
+            if(seen.count(num)) {
+                return true;
+            }
+            seen.insert(num);
+        }
+        return false;
+    }
+};
