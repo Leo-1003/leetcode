@@ -1,7 +1,6 @@
 // Contains Duplicate
-// メモ：
 
-// 解法1: 総当たり(最初に書いた)
+// 解法1: 総当たり (最初に書いた)
 // 時間 O(n^2) / 空間 O(1)
 class Solution {
 public:
@@ -15,7 +14,7 @@ public:
     }
 };
 
-// 解法2: ソート
+// 解法2: ソート (NeetCodeの解説を見て解きなおした)
 // 時間 O(nlogn) / 空間 O(logn) (追加の配列やsetなどのデータ構造を使わないという点ではO(1)になる)
 class Solution {
 public:
@@ -30,7 +29,7 @@ public:
     }
 };
 
-// 解法3: Hash set
+// 解法3: Hash set (NeetCodeの解説を見て解きなおした)
 // 時間 O(n) / 空間 O(n)
 // unordered_setの中身はハッシュテーブルで平均O(1)で調べることが可能(重複確認や存在確認に強い)
 class Solution {
