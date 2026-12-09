@@ -32,9 +32,9 @@ public:
     }
 };
 
-// 解法3: ハッシュマップを使った二重パス (Two-pass Hash Table)
+// 解法3: ハッシュマップを使った二重パス (Two-pass Hash Table) (自力で解いた)
 // 時間 O(n) / 空間 O(n)
-
+// 存在確認を速くするためにハッシュマップを使った
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
@@ -47,6 +47,23 @@ public:
                 sort(ans.begin(), ans.end());
                 return ans;
             }
+        }
+    }
+};
+
+// 解法4: ハッシュマップ (One-pass Hash Table) (自力で解いた)
+// 時間 O(n) / 空間 O(n)
+// 解法3を改善した (最初のループとi!=it->secondを削除)
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        unordered_map<int, int> arr;
+        for(int i=0; i<nums.size(); i++) {
+            auto it = arr.find(target-nums[i]);
+            if(it!=arr.end()) {
+                return {it->second, i};
+            }
+            arr.insert({nums[i], i});
         }
     }
 };
