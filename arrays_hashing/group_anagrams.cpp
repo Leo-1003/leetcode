@@ -1,6 +1,7 @@
 // Group Anagrams
 
-// 解法1:
+// 解法1: sorting
+// 時間 O(m*nlogn) / 空間 O(m*n)
 class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
