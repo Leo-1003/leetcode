@@ -57,3 +57,45 @@ public:
         return ans;
     }
 };
+
+// 解法4: Max-Heap (文法は確認したが自力で解いた)
+// 時間 O(nlogn) / 空間 O(n) (ソートと一緒)
+class Solution {
+public:
+    vector<int> topKFrequent(vector<int>& nums, int k) {
+        unordered_map<int, int> temp;
+        for(int n : nums) temp[n]++;
+        priority_queue<pair<int, int>> pq;
+        for(const auto& p : temp) pq.push({p.second, p.first});
+        vector<int> ans;
+        for(int i=0; i<k; i++) {
+            auto top = pq.top();
+            ans.push_back(top.second);
+            pq.pop();
+        }
+        return ans;
+    }
+};
+
+// 解法: Min-Heap (模範解答を見て解きなおした)
+// 時間 O(nlogk) / 空間 O(n+k)
+class Solution {
+public:
+    vector<int> topKFrequent(vector<int>& nums, int k) {
+        unordered_map<int, int> temp;
+        for(int n : nums) temp[n]++;
+
+        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+        for(const auto& p : temp) {
+            pq.push({p.second, p.first});
+            if(pq.size()>k) pq.pop();
+        }
+
+        vector<int> ans;
+        for(int i=0; i<k; i++) {
+            ans.push_back(pq.top().second);
+            pq.pop();
+        }
+        return ans;
+    }
+};
