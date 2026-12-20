@@ -1,6 +1,6 @@
 // Longest Consecutive Sequence
 
-// 解法1: Heap (自力で解いた)
+// 解法1: ソート+Heap (自力で解いた)
 // 時間 (nlogn) / 空間 O(n)
 // この問題では、時間はO(n)が期待されているので最適解ではない
 class Solution {
