@@ -25,8 +25,9 @@ public:
     }
 };
 
-// 解法2: Two Pointers(Optimal)
+// 解法2: Two Pointers(Optimal)  (解説を見て解きなおした)
 // 時間 O(n^2) / 空間 O(1)
+// 気づき: ソート済みなら同じ値を飛ばすだけで重複した組は作られない
 class Solution {
 public:
     vector<vector<int>> threeSum(vector<int>& nums) {
